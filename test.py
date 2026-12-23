@@ -160,8 +160,323 @@
 # for index, city in enumerate(cities):
 #     print(index, city)
 
-names = ["Nitin", "Amit", "Rahul","KB"]
-ages = [27, 25, 28,29]
+#zip mathod
+# names = ["Nitin", "Amit", "Rahul","KB"]
+# ages = [27, 25, 28,29]
 
-for name, age in zip(names, ages):
-    print(f"{name} is {age} years old")
+# for name, age in zip(names, ages):
+#     print(f"{name} is {age} years old")
+
+# numbers = [10, 20, 30, 40, 50, 60]
+
+# print(numbers[1:6:2])
+# print(numbers[::-1])
+
+# numbers.insert(1,90)
+# print(numbers)
+
+
+users = ["Nitin", "Rahul", "Amit", "Priya","Nitin", "Rahul", "Amit", "Priya"]
+
+# users.remove("Rahul")  # Removes by value
+# print(users)
+
+# users.pop()            # Removes last element
+# print(users)
+
+# users.pop(0)           # Removes element at index 0
+# print(users)
+
+# del users[0]           # Deletes element at index 0
+# print(users)
+
+
+# unique_users = set(users);
+
+# print(unique_users);
+
+# print(type(unique_users));
+
+# users = dict()
+
+# users["name"] = "Nitin"
+# users["name2"] = "Rahul"
+
+# print(users)
+
+# numbers = set([1,2,1,1,2,2,2]);
+# numbers.add(3);
+# numbers.add(3)
+# print(numbers);
+
+# skills = {"Python", "JavaScript","Python"} # it is set
+
+# skills.add("FastAPI")
+
+# # print(skills);
+
+# skills.discard("Java");
+# # skills.remove("Java"); # error as no java present
+# print(skills);
+
+
+# backend = {"Python", "Node.js", "AWS"}
+# ai = {"Python", "LLM", "RAG"}
+# print(backend | ai) # common element of both the sets.
+# print(backend & ai) # intersection of both the set
+
+
+# print(backend - ai) # different element - Elements present in the first set but not the second.
+
+
+#dictionary
+
+# user = {
+#     "id": 101,
+#     "name": "Nitin",
+#     "role": "Software Engineer"
+# }
+
+# print(user["name"])
+# print(user["role"])
+
+# # print(user["email"])        # KeyError
+# print(user.get("email"))    # None
+# print(user.get("email", "Not Available"))
+
+# user = {
+#     "id": 101,
+#     "name": "Nitin"
+# }
+
+# # Add
+# user["email"] = "nitin@example.com"
+
+# # Update
+# user["name"] = "Nitin Vyas"
+
+# print(user)
+
+# user.update({
+#     "role": "Backend Engineer",
+#     "experience": 3,
+#     "name":"ttt"
+# })
+# print(user)
+
+# user.pop("role");
+
+# print(user.keys())
+# print(user.values())
+# print(f"items {user.items()}")
+
+# print(user);
+
+# del user["name"]  # Delete a specific key
+
+# print(user)
+# # user.clear()
+# print(user)
+
+
+# for key in user:
+#     print(key)
+
+
+# for key, value in user.items():
+#     print(key, ":", value)    
+
+# users = [
+#     {
+#         "id": 1,
+#         "name": "Nitin",
+#         "skills": ["Node.js", "AWS"]
+#     },
+#     {
+#         "id": 2,
+#         "name": "Rahul",
+#         "skills": ["Python", "FastAPI"]
+#     }
+# ]
+
+# print(users[0]["name"])
+# print(users[1]["skills"])    
+
+# users = {
+#     1: {
+#         "name": "Nitin",
+#         "skills": {"Node.js", "AWS"}
+#     },
+#     2: {
+#         "name": "Rahul",
+#         "skills": {"Python", "FastAPI"}
+#     }
+# }
+
+# # Add a new skill
+# users[1]["skills"].add("Python")
+# print(users.items())
+# # Display all users
+# for user_id, user_data in users.items():
+#     print("User ID:", user_id)
+#     print("Name:", user_data["name"])
+#     print("Skills:", user_data["skills"])
+#     print("------------------")
+
+# # Find users who know AWS
+# for user_id, user_data in users.items():
+#     if "AWS" in user_data["skills"]:
+#         print(user_data["name"], "knows Python")
+
+
+# def add(a,b=10):
+#   print(f"parameters = {a}, {b}")
+#   print(a+b);
+#   return a+b;
+
+# print(f"returned value = {add(5,4)}")
+# add(10,20)
+
+# add(20)
+
+# add(b=40,a=90)
+
+
+
+# def calc(*num):
+#   print(sum(num));
+
+# calc(5,8,9,2);
+
+# def calculate_sum(*numbers):
+#     print(numbers)
+#     return sum(numbers)
+
+# print(calculate_sum(10, 20))
+# print(calculate_sum(10, 20, 30, 40))
+
+# def create_user(**details):
+#     print(details)
+
+# create_user(
+#     name="Nitin",
+#     age=28,
+#     role="Backend Engineer"
+# )
+
+
+# count = 10
+
+# def update():
+#     global count
+#     count = 20
+
+# update()
+
+# print(count)
+
+# add = lambda a, b: a + b
+
+# print(add(10, 20))
+
+
+# square = lambda number : number*number
+# print(square(510));
+
+# users = [
+#     {"name": "Nitin", "age": 28},
+#     {"name": "Rahul", "age": 25},
+#     {"name": "Amit", "age": 30}
+# ]
+
+# users.sort(key=lambda user: user["name"])
+
+# print(users)
+
+
+# def greet():
+#   return "hello"
+
+# def execFunc(func):
+#   return func
+
+# print(execFunc(greet()));
+
+
+#  map method and other also
+
+# numbers = [1,2,3,4,5]
+
+# def square(num):
+#   return num*num
+
+# res = []
+# res = map(square,numbers);
+# print(list(res))
+
+
+# res = map(lambda num : num*num , numbers);
+
+# print(list(res));
+
+# numbers = [5,3,1,2,3,4,5,7,8,8,9]
+ 
+# print(list(filter (lambda num : num>5,numbers)))
+
+
+# closure
+# def counter():
+#     count = 0
+
+#     def increment():
+#         nonlocal count
+#         count += 1
+#         return count
+
+#     return increment
+
+
+# my_counter = counter()
+
+# print(my_counter())
+# print(my_counter())
+# print(my_counter())
+
+# decorators
+
+# def my_decorates(func):
+#   def wrapper():
+#     print("Start")
+#     func()
+#     print("End")
+#   return wrapper;
+
+# @my_decorates
+# def greet():
+#   print("Running....")
+
+
+# greet()
+
+
+def decorator1(func):
+    def wrapper():
+        result = func()
+        return result + 10
+    return wrapper
+
+
+def decorator2(func):
+    def wrapper():
+        result = func()
+        return result * 2
+    return wrapper
+
+
+@decorator1
+@decorator2
+def calculate():
+    return 5
+
+
+print(calculate())

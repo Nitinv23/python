@@ -594,22 +594,103 @@ users = ["Nitin", "Rahul", "Amit", "Priya","Nitin", "Rahul", "Amit", "Priya"]
 # json.dumps()	Python object → JSON string
 # json.loads()	JSON string → Python object
 
-from math import sqrt
+# from math import sqrt
 
-print(sqrt(25))
+# print(sqrt(25))
 
-from math import sqrt, factorial
+# from math import sqrt, factorial
 
-print(sqrt(49))
-print(factorial(5))
+# print(sqrt(49))
+# print(factorial(5))
 
-import random
+# import random
 
-print(random.randint(1,100))
+# print(random.randint(1,100))
 
 
-from datetime import datetime
+# from datetime import datetime
 
-current_time = datetime.now()
+# current_time = datetime.now()
 
-print(current_time)
+# print(current_time)
+
+
+
+# class User :
+#   company = "XYZ"
+#   def __init__(self,name,age):
+#     self.name = name
+#     self.age = age
+
+#   def changeName(self,name,age):
+#     self.name = name;
+#     self.age = age
+
+#   def general(self):
+#     print(f"general method = {self.age}")  
+
+# user1 = User("A",10);
+# user2 = User("B",20);
+
+# print(user1.name)
+# print(user2.age);
+# print(user2.name);
+
+
+# user1.changeName("C",30);
+# print(user1.age)
+
+# print(user1.general())
+
+# print(user1.company)
+# print(user2.company)
+
+
+
+
+# class Employee:
+#   company = "BBB"
+#   @classmethod
+#   def change_company(cls,new_company):
+#     cls.company = new_company
+
+# print(Employee.company)
+# Employee.change_company("VVVV");
+# print(Employee.company)
+
+
+class User:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def __str__(self):
+        return f"User:{self.name} , age : {self.age}"    
+
+user = User("Nitin", 28)
+
+print(user)
+
+class Calculator:
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+print(Calculator.add(10, 20))
+
+class Counter:
+    count = 0
+
+    def __init__(self, name):
+        self.name = name
+        Counter.count += 1
+
+    def show(self):
+        print(self.name, Counter.count)
+
+
+a = Counter("A")
+b = Counter("B")
+
+a.show()
+b.show()

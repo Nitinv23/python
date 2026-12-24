@@ -659,38 +659,196 @@ users = ["Nitin", "Rahul", "Amit", "Priya","Nitin", "Rahul", "Amit", "Priya"]
 # print(Employee.company)
 
 
-class User:
-    def __init__(self, name, age):
-        self.name = name
-        self.age = age
+# class User:
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
 
-    def __str__(self):
-        return f"User:{self.name} , age : {self.age}"    
+#     def __str__(self):
+#         return f"User:{self.name} , age : {self.age}"    
 
-user = User("Nitin", 28)
+# user = User("Nitin", 28)
 
-print(user)
+# print(user)
 
-class Calculator:
-    @staticmethod
-    def add(a, b):
-        return a + b
+# class Calculator:
+#     @staticmethod
+#     def add(a, b):
+#         return a + b
 
-print(Calculator.add(10, 20))
+# print(Calculator.add(10, 20))
 
-class Counter:
-    count = 0
+# class Counter:
+#     count = 0
 
-    def __init__(self, name):
-        self.name = name
-        Counter.count += 1
+#     def __init__(self, name):
+#         self.name = name
+#         Counter.count += 1
 
-    def show(self):
-        print(self.name, Counter.count)
+#     def show(self):
+#         print(self.name, Counter.count)
 
 
-a = Counter("A")
-b = Counter("B")
+# a = Counter("A")
+# b = Counter("B")
 
-a.show()
-b.show()
+# a.show()
+# b.show()
+
+
+
+# inheritance
+
+
+class Employee :
+  def __init__(self,name,salary,department):
+    self.name = name
+    self.salary = salary
+    self.department = department
+
+  def display_details(self):
+    print(f"name = {self.name}, salary = {self.salary}, department = {self.department}")  
+
+class Developer(Employee):
+  def __init__(self, name, salary, department,age):
+    super().__init__(name, salary, department)
+    self.age = age;
+
+  def display_all_data(self):
+    super().display_details()
+    print(f"age is ={self.age}")
+
+
+developer1 =Developer("A",1000,"IT",25)
+
+developer1.display_details()
+developer1.display_all_data()
+
+
+# multilevel inheritance
+
+class Animal:
+    def eat(self):
+        print("Eating")
+
+
+class Mammal(Animal):
+    def walk(self):
+        print("Walking")
+
+
+class Dog(Mammal):
+    def bark(self):
+        print("Barking")
+
+
+dog = Dog()
+
+dog.eat()
+dog.walk()
+dog.bark()
+
+
+class Camera:
+    def take_photo(self):
+        print("Taking photo")
+
+
+class Phone:
+    def make_call(self):
+        print("Making call")
+
+
+class SmartPhone(Camera, Phone):
+    def make_call(self):
+       print("Calling method of smartPhone")
+       
+
+
+mobile = SmartPhone()
+
+mobile.take_photo()
+mobile.make_call()
+
+# polymorphism
+class Razorpay:
+    def pay(self, amount):
+        print(f"Paid {amount} using Razorpay")
+
+
+class Stripe:
+    def pay(self, amount):
+        print(f"Paid {amount} using Stripe")
+
+
+class PayPal:
+    def pay(self, amount):
+        print(f"Paid {amount} using PayPal")
+
+
+def process_payment(payment_gateway, amount):
+    payment_gateway.pay(amount)
+
+
+process_payment(Razorpay(), 1000)
+process_payment(Stripe(), 2000)
+process_payment(PayPal(), 3000)
+
+
+# duck typing
+
+class PDF:
+    def read(self):
+        print("Reading PDF")
+
+
+class WordDocument:
+    def read(self):
+        print("Reading Word document")
+
+
+class TextFile:
+    def read(self):
+        print("Reading text file")
+
+
+def process_document(document):
+    document.read()
+
+
+process_document(PDF())
+process_document(WordDocument())
+process_document(TextFile())
+
+
+class Notification:
+    def send(self, message):
+        raise NotImplementedError("Child class must implement send()")
+
+
+class EmailNotification(Notification):
+    def send(self, message):
+        print(f"Sending email: {message}")
+
+
+class SMSNotification(Notification):
+    def send(self, message):
+        print(f"Sending SMS: {message}")
+
+
+class WhatsAppNotification(Notification):
+    def send(self, message):
+        print(f"Sending WhatsApp message: {message}")
+
+
+def notify_user(notification, message):
+    notification.send(message)
+
+
+email = EmailNotification()
+sms = SMSNotification()
+whatsapp = WhatsAppNotification()
+
+notify_user(email, "Your order is confirmed")
+notify_user(sms, "Your OTP is 1234")
+notify_user(whatsapp, "Your delivery is on the way")

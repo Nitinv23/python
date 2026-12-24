@@ -459,24 +459,157 @@ users = ["Nitin", "Rahul", "Amit", "Priya","Nitin", "Rahul", "Amit", "Priya"]
 # greet()
 
 
-def decorator1(func):
-    def wrapper():
-        result = func()
-        return result + 10
-    return wrapper
+# def decorator1(func):
+#     def wrapper():
+#         result = func()
+#         return result + 10
+#     return wrapper
 
 
-def decorator2(func):
-    def wrapper():
-        result = func()
-        return result * 2
-    return wrapper
+# def decorator2(func):
+#     def wrapper():
+#         result = func()
+#         return result * 2
+#     return wrapper
 
 
-@decorator1
-@decorator2
-def calculate():
-    return 5
+# @decorator1
+# @decorator2
+# def calculate():
+#     return 5
 
 
-print(calculate())
+# print(calculate())
+
+# description = """
+# I am a backend developer.
+# I am learning Python.
+# My goal is to become an Applied AI Engineer.
+# """
+
+# print(description)
+
+# name = "Nitin"
+# age = 28
+
+# print("My name is {} and I am {} years old.".format(name, age))
+
+# name = "Nitin"
+
+# print("Hello %s" % name)
+
+# price = 499.567
+
+# print(f"Price: ₹{price:.2f}")
+
+
+# def register_user(age):
+
+#     if age < 18:
+#         raise ValueError("Age must be 18 or above")
+
+#     return "Registration successful"
+
+
+# print(register_user(2))
+
+
+# class AIServiceError(Exception):
+#     pass
+
+
+# def call_ai_service(prompt):
+
+#     if not prompt:
+#         raise AIServiceError("Prompt cannot be empty")
+
+#     return "AI response"
+
+
+# try:
+#     response = call_ai_service("")
+#     print(response)
+
+# except AIServiceError as error:
+#     print("AI service failed:", error)
+
+# try:
+#     number = int("hello")
+#     print(number)
+
+# except ValueError:
+#     print("Invalid value")
+
+# finally:
+#     print("Completed")    
+
+
+# file = open("users.txt", "w")
+
+# file.write("Nitin\n")
+# file.write("Rahul\n")
+# file.write("Amit\n")
+
+# file.close()
+
+
+# file = open("users.txt","r");
+# print(file.readlines());
+# print(file.readlines())
+
+# users = ["Nitin", "Rahul", "Amit","Suresh"]
+
+# file = open("users.txt", "w")
+
+# file.writelines(user + "\n" for user in users)
+
+# file.close()
+
+# with open("users.txt", "r") as file:
+#     content = file.read()
+#     print(content)
+
+# import json
+
+# user = {
+#     "id": 101,
+#     "name": "Nitin",
+#     "role": "Backend Developer",
+#     "skills": ["Python", "Node.js", "AWS"]
+# }
+# print(json.dumps(user));
+
+# with open("user.json", "w") as file:
+#     json.dump(user, file, indent=4)
+
+
+# with open("user.json", "r") as file:
+#     user = json.load(file)
+
+# print(user["name"])
+# print(user["skills"])
+
+#   json.dump()	Python object → JSON file
+# json.load()	JSON file → Python object
+# json.dumps()	Python object → JSON string
+# json.loads()	JSON string → Python object
+
+from math import sqrt
+
+print(sqrt(25))
+
+from math import sqrt, factorial
+
+print(sqrt(49))
+print(factorial(5))
+
+import random
+
+print(random.randint(1,100))
+
+
+from datetime import datetime
+
+current_time = datetime.now()
+
+print(current_time)

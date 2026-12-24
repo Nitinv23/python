@@ -1,0 +1,10 @@
+{
+    "id": 101,
+    "name": "Nitin",
+    "role": "Backend Developer",
+    "skills": [
+        "Python",
+        "Node.js",
+        "AWS"
+    ]
+}

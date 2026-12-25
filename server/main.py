@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException,status
 
 app = FastAPI(
   title = 'my first app of fast api',
@@ -81,4 +81,27 @@ def searchProduct(searchTerm:str):
 
   
         
-       
+from pydantic import BaseModel, Field, EmailStr
+
+
+
+class User(BaseModel):
+    name : str = Field(min_length=2,max_length=5)
+    email: EmailStr
+    age : int = Field(ge=10,le=100)
+
+
+class UserResponse(BaseModel):
+    age: int
+    name: str
+    email: EmailStr  
+    # message:str 
+
+
+@app.post("/user",response_model=UserResponse)
+def createUser(user:User):
+    return {
+        "age":user.age,
+        "email":user.email,
+        "name":user.name
+    }

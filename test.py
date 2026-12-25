@@ -700,155 +700,254 @@ users = ["Nitin", "Rahul", "Amit", "Priya","Nitin", "Rahul", "Amit", "Priya"]
 # inheritance
 
 
-class Employee :
-  def __init__(self,name,salary,department):
-    self.name = name
-    self.salary = salary
-    self.department = department
+# class Employee :
+#   def __init__(self,name,salary,department):
+#     self.name = name
+#     self.salary = salary
+#     self.department = department
 
-  def display_details(self):
-    print(f"name = {self.name}, salary = {self.salary}, department = {self.department}")  
+#   def display_details(self):
+#     print(f"name = {self.name}, salary = {self.salary}, department = {self.department}")  
 
-class Developer(Employee):
-  def __init__(self, name, salary, department,age):
-    super().__init__(name, salary, department)
-    self.age = age;
+# class Developer(Employee):
+#   def __init__(self, name, salary, department,age):
+#     super().__init__(name, salary, department)
+#     self.age = age;
 
-  def display_all_data(self):
-    super().display_details()
-    print(f"age is ={self.age}")
-
-
-developer1 =Developer("A",1000,"IT",25)
-
-developer1.display_details()
-developer1.display_all_data()
+#   def display_all_data(self):
+#     super().display_details()
+#     print(f"age is ={self.age}")
 
 
-# multilevel inheritance
+# developer1 =Developer("A",1000,"IT",25)
 
-class Animal:
-    def eat(self):
-        print("Eating")
-
-
-class Mammal(Animal):
-    def walk(self):
-        print("Walking")
+# developer1.display_details()
+# developer1.display_all_data()
 
 
-class Dog(Mammal):
-    def bark(self):
-        print("Barking")
+# # multilevel inheritance
+
+# class Animal:
+#     def eat(self):
+#         print("Eating")
 
 
-dog = Dog()
-
-dog.eat()
-dog.walk()
-dog.bark()
+# class Mammal(Animal):
+#     def walk(self):
+#         print("Walking")
 
 
-class Camera:
-    def take_photo(self):
-        print("Taking photo")
+# class Dog(Mammal):
+#     def bark(self):
+#         print("Barking")
 
 
-class Phone:
-    def make_call(self):
-        print("Making call")
+# dog = Dog()
+
+# dog.eat()
+# dog.walk()
+# dog.bark()
 
 
-class SmartPhone(Camera, Phone):
-    def make_call(self):
-       print("Calling method of smartPhone")
+# class Camera:
+#     def take_photo(self):
+#         print("Taking photo")
+
+
+# class Phone:
+#     def make_call(self):
+#         print("Making call")
+
+
+# class SmartPhone(Camera, Phone):
+#     def make_call(self):
+#        print("Calling method of smartPhone")
        
 
 
-mobile = SmartPhone()
+# mobile = SmartPhone()
 
-mobile.take_photo()
-mobile.make_call()
+# mobile.take_photo()
+# mobile.make_call()
 
-# polymorphism
-class Razorpay:
-    def pay(self, amount):
-        print(f"Paid {amount} using Razorpay")
-
-
-class Stripe:
-    def pay(self, amount):
-        print(f"Paid {amount} using Stripe")
+# # polymorphism
+# class Razorpay:
+#     def pay(self, amount):
+#         print(f"Paid {amount} using Razorpay")
 
 
-class PayPal:
-    def pay(self, amount):
-        print(f"Paid {amount} using PayPal")
+# class Stripe:
+#     def pay(self, amount):
+#         print(f"Paid {amount} using Stripe")
 
 
-def process_payment(payment_gateway, amount):
-    payment_gateway.pay(amount)
+# class PayPal:
+#     def pay(self, amount):
+#         print(f"Paid {amount} using PayPal")
 
 
-process_payment(Razorpay(), 1000)
-process_payment(Stripe(), 2000)
-process_payment(PayPal(), 3000)
+# def process_payment(payment_gateway, amount):
+#     payment_gateway.pay(amount)
 
 
-# duck typing
-
-class PDF:
-    def read(self):
-        print("Reading PDF")
+# process_payment(Razorpay(), 1000)
+# process_payment(Stripe(), 2000)
+# process_payment(PayPal(), 3000)
 
 
-class WordDocument:
-    def read(self):
-        print("Reading Word document")
+# # duck typing
+
+# class PDF:
+#     def read(self):
+#         print("Reading PDF")
 
 
-class TextFile:
-    def read(self):
-        print("Reading text file")
+# class WordDocument:
+#     def read(self):
+#         print("Reading Word document")
 
 
-def process_document(document):
-    document.read()
+# class TextFile:
+#     def read(self):
+#         print("Reading text file")
 
 
-process_document(PDF())
-process_document(WordDocument())
-process_document(TextFile())
+# def process_document(document):
+#     document.read()
 
 
-class Notification:
-    def send(self, message):
-        raise NotImplementedError("Child class must implement send()")
+# process_document(PDF())
+# process_document(WordDocument())
+# process_document(TextFile())
 
 
-class EmailNotification(Notification):
-    def send(self, message):
-        print(f"Sending email: {message}")
+# class Notification:
+#     def send(self, message):
+#         raise NotImplementedError("Child class must implement send()")
 
 
-class SMSNotification(Notification):
-    def send(self, message):
-        print(f"Sending SMS: {message}")
+# class EmailNotification(Notification):
+#     def send(self, message):
+#         print(f"Sending email: {message}")
 
 
-class WhatsAppNotification(Notification):
-    def send(self, message):
-        print(f"Sending WhatsApp message: {message}")
+# class SMSNotification(Notification):
+#     def send(self, message):
+#         print(f"Sending SMS: {message}")
 
 
-def notify_user(notification, message):
-    notification.send(message)
+# class WhatsAppNotification(Notification):
+#     def send(self, message):
+#         print(f"Sending WhatsApp message: {message}")
 
 
-email = EmailNotification()
-sms = SMSNotification()
-whatsapp = WhatsAppNotification()
+# def notify_user(notification, message):
+#     notification.send(message)
 
-notify_user(email, "Your order is confirmed")
-notify_user(sms, "Your OTP is 1234")
-notify_user(whatsapp, "Your delivery is on the way")
+
+# email = EmailNotification()
+# sms = SMSNotification()
+# whatsapp = WhatsAppNotification()
+
+# notify_user(email, "Your order is confirmed")
+# notify_user(sms, "Your OTP is 1234")
+# notify_user(whatsapp, "Your delivery is on the way")
+
+
+# numbers = [10, 20, 30, 40]
+
+# iterator = iter(numbers)
+
+# print(next(iterator))
+# print(next(iterator))
+# print(next(iterator))
+# print(next(iterator))
+# print(next(iterator))
+
+
+# numbers = [10, 20]
+
+# iterator = iter(numbers)
+ 
+# while True:
+#   try:
+#      print(next(iterator))
+#   except StopIteration:
+#      print("Error of stop iteration")  
+    
+# class NumberIterator : 
+#   def __init__(self,limit):
+#     self.limit = limit
+#     self.current = 1
+
+#   def __iter__(self):
+#     return  self
+
+#   def __next__(self):
+#     if self.current <= self.limit:
+#       value = self.current
+#       self.current += 1
+#       return value
+
+#     raise StopIteration
+
+
+# numbers = NumberIterator(5);
+
+# for number in numbers:
+#   print(number)
+  
+# def generate_numbers():
+#     yield 1
+#     yield 2
+#     yield 3
+#     yield 4
+#     yield 5
+
+
+# numbers = generate_numbers()
+
+# print(next(numbers))
+# print(next(numbers))
+# print(next(numbers))
+
+
+import sys
+
+# list_data = [x for x in range(100_000)]
+# generator_data = (x for x in range(100_000))
+
+# print(sys.getsizeof(list_data))
+# print(sys.getsizeof(generator_data))    
+
+
+# List comprehension
+numbers_list = [x * 2 for x in range(5)]
+
+# Generator expression
+numbers_generator = (x * 2 for x in range(5))
+
+print(numbers_list)
+print(numbers_generator)
+
+
+print(next(numbers_generator))
+
+print("Here")
+for num in numbers_generator:
+  print(num)
+
+print (list(numbers_generator))
+
+
+def generate_numbers():
+    for x in range(5):
+        yield x * 2
+
+numbers = generate_numbers()
+
+print(sys.getsizeof(numbers))
+print(numbers)
+
+print(next(numbers))
+print(next(numbers))

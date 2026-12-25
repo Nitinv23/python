@@ -921,33 +921,62 @@ import sys
 # print(sys.getsizeof(generator_data))    
 
 
-# List comprehension
-numbers_list = [x * 2 for x in range(5)]
+# # List comprehension
+# numbers_list = [x * 2 for x in range(5)]
 
-# Generator expression
-numbers_generator = (x * 2 for x in range(5))
+# # Generator expression
+# numbers_generator = (x * 2 for x in range(5))
 
-print(numbers_list)
-print(numbers_generator)
-
-
-print(next(numbers_generator))
-
-print("Here")
-for num in numbers_generator:
-  print(num)
-
-print (list(numbers_generator))
+# print(numbers_list)
+# print(numbers_generator)
 
 
-def generate_numbers():
-    for x in range(5):
-        yield x * 2
+# print(next(numbers_generator))
 
-numbers = generate_numbers()
+# print("Here")
+# for num in numbers_generator:
+#   print(num)
 
-print(sys.getsizeof(numbers))
-print(numbers)
+# print (list(numbers_generator))
 
-print(next(numbers))
-print(next(numbers))
+
+# def generate_numbers():
+#     for x in range(5):
+#         yield x * 2
+
+# numbers = generate_numbers()
+
+# print(sys.getsizeof(numbers))
+# print(numbers)
+
+# print(next(numbers))
+# print(next(numbers))
+
+import asyncio
+
+
+async def generate_data():
+    for number in range(3):
+        print("here")
+        await asyncio.sleep(1)
+        yield number
+
+
+async def main():
+    async for item in generate_data():
+        print(item)
+
+
+asyncio.run(main())
+
+# def read_large_data():
+#     for num in range(1, 1_000_001):
+#         if num % 5 == 0:
+#             yield num
+
+
+# # # Access generator
+# # numbers = read_large_data()
+
+# # for num in numbers:
+# #     print(num)

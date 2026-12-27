@@ -3,7 +3,7 @@ from typing import Optional
 from bson import ObjectId
 from fastapi import FastAPI, HTTPException, Request,Depends,status
 from database import client, database
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from schema.users import UserCreate,UserUpdate,TokenResponse,UserResponse
 from typing import Annotated
 from fastapi.security import OAuth2PasswordBearer,OAuth2PasswordRequestForm
